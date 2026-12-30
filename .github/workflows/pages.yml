@@ -19,8 +19,9 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  SITE_URL: https://runlumi.github.io
-  BASE_PATH: /OpenHypothesis/
+  SITE_URL: https://runlumi.app
+  BASE_PATH: /openhypothesis/
+  MIRROR_URL: https://runlumi.github.io/OpenHypothesis/
 
 jobs:
   build:
@@ -56,7 +57,7 @@ jobs:
         run: npm run check --prefix website
       - name: Test website behavior
         run: npm test --prefix website
-      - name: Build for GitHub Pages
+      - name: Build for runlumi.app
         run: npm run build --prefix website
       - name: Verify the generated Pages artifact
         run: npm run verify --prefix website
@@ -64,7 +65,7 @@ jobs:
         # A slow or failed plan must not block publishing; the indexnow job then fails visibly.
         continue-on-error: true
         timeout-minutes: 2
-        run: node website/scripts/indexnow.mjs plan website/dist "$SITE_URL$BASE_PATH" "$RUNNER_TEMP/indexnow-plan.json"
+        run: node website/scripts/indexnow.mjs plan website/dist "https://runlumi.app/openhypothesis/" "$RUNNER_TEMP/indexnow-plan.json"
       - name: Keep the IndexNow plan for after deployment
         continue-on-error: true
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
@@ -73,10 +74,62 @@ jobs:
           path: ${{ runner.temp }}/indexnow-plan.json
           if-no-files-found: warn
           retention-days: 7
+      - name: Keep the verified build for the official site
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: official-site
+          path: website/dist/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 7
+      - name: Package the GitHub Pages mirror of the official site
+        run: node tools/hosting.mjs mirror website/dist .hosting/mirror
       - name: Upload the verified static site
         uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
         with:
-          path: website/dist
+          path: .hosting/mirror/
+
+  cloudflare:
+    name: Deploy to runlumi.app/openhypothesis
+    if: >-
+      github.repository == 'RunLumi/OpenHypothesis' &&
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'push' ||
+      (github.event_name == 'workflow_dispatch' && inputs.deploy))
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: official-site
+          path: .hosting/site
+      - name: Package the verified build for the Worker
+        run: node tools/hosting.mjs worker .hosting/site .hosting/worker
+      - name: Install the locked Wrangler version
+        run: npm ci --prefix .github/wrangler --no-audit --no-fund
+      - name: Deploy the Worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          WRANGLER_SEND_METRICS: 'false'
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::error::Set the CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID repository secrets to deploy."
+            exit 1
+          fi
+          .github/wrangler/node_modules/.bin/wrangler deploy
+      - name: Verify the live site matches the build
+        run: node tools/hosting.mjs verify .hosting/site
 
   deploy:
     if: >-
@@ -84,7 +137,7 @@ jobs:
       github.ref == 'refs/heads/main' &&
       (github.event_name == 'push' ||
       (github.event_name == 'workflow_dispatch' && inputs.deploy))
-    needs: build
+    needs: cloudflare
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -103,10 +156,10 @@ jobs:
         env:
           PAGES_BASE_URL: ${{ steps.pages.outputs.base_url }}
         run: |
-          expected="${SITE_URL%/}${BASE_PATH%/}"
+          expected="${MIRROR_URL%/}"
           actual="${PAGES_BASE_URL%/}"
           if [ "$actual" != "$expected" ]; then
-            echo "::error::Pages configuration differs from the build destination. Update SITE_URL and BASE_PATH together before deploying."
+            echo "::error::Pages configuration differs from the mirror address. Update MIRROR_URL and hosting.json together before deploying."
             exit 1
           fi
       - name: Publish the verified artifact

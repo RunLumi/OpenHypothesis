@@ -66,6 +66,10 @@ test('workflow guards and the Pages address name the repository the site links t
     // A guard for another owner skips the job without failing it.
     for (const [, guard] of read(file).matchAll(/github\.repository == '([^']+)'/g)) assert.equal(guard, repository, file);
   }
-  assert.ok(read('pages.yml').includes(`SITE_URL: https://${owner.toLowerCase()}.github.io\n`), 'Pages builds for the current owner');
-  assert.ok(read('pages.yml').includes(`BASE_PATH: /${name}/\n`), 'Pages builds for the current repository path');
+  const { official, mirror } = JSON.parse(readFileSync(path.join(repositoryRoot, 'hosting.json'), 'utf8'));
+  const { origin, pathname } = new URL(official);
+  assert.equal(mirror, `https://${owner.toLowerCase()}.github.io/${name}/`, 'The mirror belongs to the current repository');
+  assert.ok(read('pages.yml').includes(`SITE_URL: ${origin}\n`), 'The workflow builds for the official origin');
+  assert.ok(read('pages.yml').includes(`BASE_PATH: ${pathname}\n`), 'The workflow builds for the official path');
+  assert.ok(read('pages.yml').includes(`MIRROR_URL: ${mirror}\n`), 'The workflow publishes the mirror to the current repository');
 });

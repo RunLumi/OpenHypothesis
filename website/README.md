@@ -11,7 +11,7 @@ npm run verify
 npm run dev
 ```
 
-The default development URL is `http://localhost:4321`. Without `SITE_URL`, every HTML page is `noindex`, `robots.txt` disallows crawling, and the sitemap contains no indexable URLs. The public site is [https://runlumi.github.io/OpenHypothesis/](https://runlumi.github.io/OpenHypothesis/). The HTTPS checks recorded below were made at its earlier `streamentry.github.io` address.
+The default development URL is `http://localhost:4321`. Without `SITE_URL`, every HTML page is `noindex`, `robots.txt` disallows crawling, and the sitemap contains no indexable URLs. The public site is [https://runlumi.app/openhypothesis/](https://runlumi.app/openhypothesis/). The HTTPS checks recorded below were made at its earlier `streamentry.github.io` address.
 
 ## Build for a chosen destination
 
@@ -28,7 +28,7 @@ Use the same variables for `build`, `verify` and `preview`. Do not override only
 
 ## Deploy to GitHub Pages
 
-[The Pages workflow](../.github/workflows/pages.yml) automatically builds, verifies and publishes pushes to `main`, using `SITE_URL=https://runlumi.github.io` and `BASE_PATH=/OpenHypothesis/`. The build job is read-only; only its separate deployment job receives Pages/OIDC write permissions. There is no repository-variable deployment gate. A manual run on `main` publishes only with `deploy=true`; the default `false` performs the build and checks without publishing.
+[The Pages workflow](../.github/workflows/pages.yml) automatically builds, verifies and publishes pushes to `main`, using `SITE_URL=https://runlumi.app` and `BASE_PATH=/openhypothesis/`. The build job is read-only; only its separate deployment job receives Pages/OIDC write permissions. There is no repository-variable deployment gate. A manual run on `main` publishes only with `deploy=true`; the default `false` performs the build and checks without publishing.
 
 **Verified snapshot — 13 December 2026:** [Pages run 49058255884](https://github.com/streamentry/OpenHypothesis/actions/runs/49058255884) and [main Research checks](https://github.com/streamentry/OpenHypothesis/actions/runs/49058255859) succeeded at `2a806da3deca147c477cf410e097473592150f74`. Direct public HTTPS checks at 02:50:37–02:51:12 UTC verified **15 HTML pages and 27 resources**, all four figure hashes, canonical/base URLs, discovery files and all five reports' draft/noindex/sitemap treatment. The [durable live record](../docs/verification/2026-12-13-live-pages.json) preserves the actual source, jobs and observations. This is a point-in-time HTTP verification, not browser visual QA or biological validation. The [12 December record](../docs/verification/2026-12-12-live-pages.json) remains available.
 
