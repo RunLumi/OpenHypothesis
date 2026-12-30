@@ -210,7 +210,7 @@ export function verifyBuild(directory = 'dist', config = readSiteConfig()) {
       assert.ok(['conditional-support', 'contradiction', 'inconclusive'].includes(entry.analysisOutcome), 'Completed analysis has a bounded outcome');
       const localReport = analysisCatalog.analyses.find(report => report.hypothesis === entry.id && report.id === analysisReport.id);
       if (localReport) assert.equal(entry.analysisResult, localReport.url, 'Completed result links to its local auditable report');
-      else assert.match(entry.analysisResult, /^https:\/\/github\.com\/streamentry\/OpenHypothesis\/blob\/main\/research\/analyses\//, 'Other completed results link to their auditable source');
+      else assert.match(entry.analysisResult, /^https:\/\/github\.com\/RunLumi\/OpenHypothesis\/blob\/main\/research\/analyses\//, 'Other completed results link to their auditable source');
       const page = readFileSync(localFile(new URL(entry.url)), 'utf8');
       assert.ok(page.includes(`Computational result: ${entry.analysisOutcome.replaceAll('-', ' ')}`), 'Result is visible apart from editorial status');
     }

@@ -87,7 +87,7 @@ npm ci --prefix website
 npm run dev --prefix website
 ```
 
-**Live:** [streamentry.github.io/OpenHypothesis](https://streamentry.github.io/OpenHypothesis/). On **13 December 2026**, [Pages run 49058255884](https://github.com/streamentry/OpenHypothesis/actions/runs/49058255884) deployed `2a806da3deca147c477cf410e097473592150f74`. Direct HTTPS checks verified **15 HTML pages, 27 resources and four byte-identical figures**. All five analysis reports remain draft/noindex and outside the sitemap. The [new verification record](docs/verification/2026-12-13-live-pages.json) preserves exact run/job and response evidence; the [12 December snapshot](docs/verification/2026-12-12-live-pages.json) remains unchanged.
+**Live:** [runlumi.github.io/OpenHypothesis](https://runlumi.github.io/OpenHypothesis/). The site moved here from `streamentry.github.io` when the repository moved to the RunLumi organization on 27 December 2026; the old address returns 404. The checks below used the old address. On **13 December 2026**, [Pages run 49058255884](https://github.com/streamentry/OpenHypothesis/actions/runs/49058255884) deployed `2a806da3deca147c477cf410e097473592150f74`. Direct HTTPS checks verified **15 HTML pages, 27 resources and four byte-identical figures**. All five analysis reports remain draft/noindex and outside the sitemap. The [new verification record](docs/verification/2026-12-13-live-pages.json) preserves exact run/job and response evidence; the [12 December snapshot](docs/verification/2026-12-12-live-pages.json) remains unchanged.
 
 The website requires Node.js 22.23.4 or newer; CI uses Node.js 24. Preview builds default to `noindex`. The [Pages workflow](.github/workflows/pages.yml) publishes successful main-branch builds automatically. See [website setup](website/README.md) and [deployment instructions](docs/deployment.md). Public availability is distinct from human scientific review and biological validation.
 
@@ -315,7 +315,7 @@ Generative engines reward clarity, structure, and authority signals. Apply these
 1. Invite independent reproduction through the published [run instructions](docs/reproduction.md) and [reproduction-report form](https://github.com/streamentry/OpenHypothesis/issues/new?template=reproduction-report.yml). The project's own fresh-runner verification is complete; outside reproduction remains unobserved.
 2. Obtain human domain review of the estimands, source handling and interpretation before promoting any scientific record from draft.
 3. Resolve the documented [GEO / Table S1 processing conflict](research/analyses/OH-0002/measurement-audit/report.md) using producer code or a documented count representation, or obtain a compatible independent raw-count cohort under a new frozen plan. The full-matrix identity and additional same-cohort fits do not close that gate.
-4. Keep the [verified public site](https://streamentry.github.io/OpenHypothesis/) and immutable releases aligned with the canonical research records; preserve draft labels and inspect actual deployment outcomes.
+4. Keep the [public site](https://runlumi.github.io/OpenHypothesis/) and immutable releases aligned with the canonical research records; preserve draft labels and inspect actual deployment outcomes.
 5. Record outside reproduction, corrections and demonstrated research use in the [monthly log](research/notes/2026-12-research-log.md). Those outcomes, rather than more documents or passing tests, determine longer-term usefulness.
 
 ---

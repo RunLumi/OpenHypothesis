@@ -1,5 +1,5 @@
 export const SITE_NAME = 'OpenHypothesis';
-export const REPOSITORY = 'https://github.com/streamentry/OpenHypothesis';
+export const REPOSITORY = 'https://github.com/RunLumi/OpenHypothesis';
 export const SITE_DESCRIPTION = 'Open, AI-assisted research in biology and aging, with traceable evidence, explicit uncertainty and testable hypotheses.';
 
 /** A single origin and base-path contract for HTML, Markdown links and feeds. */

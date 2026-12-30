@@ -19,12 +19,12 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  SITE_URL: https://streamentry.github.io
+  SITE_URL: https://runlumi.github.io
   BASE_PATH: /OpenHypothesis/
 
 jobs:
   build:
-    if: github.repository == 'streamentry/OpenHypothesis' && github.ref == 'refs/heads/main'
+    if: github.repository == 'RunLumi/OpenHypothesis' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -80,7 +80,7 @@ jobs:
 
   deploy:
     if: >-
-      github.repository == 'streamentry/OpenHypothesis' &&
+      github.repository == 'RunLumi/OpenHypothesis' &&
       github.ref == 'refs/heads/main' &&
       (github.event_name == 'push' ||
       (github.event_name == 'workflow_dispatch' && inputs.deploy))

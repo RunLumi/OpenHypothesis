@@ -5,7 +5,7 @@
 [Pages run 49058255884](https://github.com/streamentry/OpenHypothesis/actions/runs/49058255884) deployed `2a806da3deca147c477cf410e097473592150f74` after its build and deployment jobs succeeded; [main Research checks](https://github.com/streamentry/OpenHypothesis/actions/runs/49058255859) also passed. Direct HTTPS verification at 02:50:37–02:51:12 UTC fetched **15 HTML pages and 27 resources**, checked the canonical source/output contracts, matched all four figures byte-for-byte and confirmed all five analysis reports remain draft/noindex and excluded from the sitemap. The [complete live record](verification/2026-12-13-live-pages.json) includes exact run/job/step evidence, source tree and response hashes. The earlier deployment history below remains unchanged.
 
 
-The project is published at **[https://streamentry.github.io/OpenHypothesis/](https://streamentry.github.io/OpenHypothesis/)**. The [GitHub Pages workflow](../.github/workflows/pages.yml) automatically builds, verifies and publishes pushes to `main`. Manual runs remain available; their `deploy` input defaults to `false` for a build without publication. No repository-variable deployment gate is used.
+The project is published at **[https://runlumi.github.io/OpenHypothesis/](https://runlumi.github.io/OpenHypothesis/)**. The site moved here from `streamentry.github.io` when the repository moved to the RunLumi organization on 27 December 2026; the old address returns 404. The dated checks on this page used the old address. The [GitHub Pages workflow](../.github/workflows/pages.yml) automatically builds, verifies and publishes pushes to `main`. Manual runs remain available; their `deploy` input defaults to `false` for a build without publication. No repository-variable deployment gate is used.
 
 ## Verified deployment snapshot
 
@@ -31,7 +31,7 @@ The deployment job reads the existing Pages configuration and checks that its UR
 
 The project repository is already configured. A fork must configure its own destination before publication:
 
-1. Update both workflow jobs' `github.repository` guards for the new owner/repository, and set `SITE_URL` and `BASE_PATH` to its Pages destination. The copied workflow otherwise skips jobs outside `streamentry/OpenHypothesis`. Keep the intended branch restriction explicit.
+1. Set `REPOSITORY` in `website/lib/site.mjs`, the `github.repository` guards in every workflow, and `SITE_URL` and `BASE_PATH` in `pages.yml`. A guard for another owner skips its job without failing it, so `npm test --prefix website` fails when these disagree. Keep the intended branch restriction explicit.
 2. With suitable repository permissions, select **GitHub Actions** in **Settings → Pages → Build and deployment → Source**, and ensure Actions is enabled for the repository. This workflow uses `enablement: false`; it reads an existing Pages configuration rather than creating or changing one.
 3. Push the configured workflow and canonical sources to `main`, which triggers publication after checks pass. Alternatively, open **Actions → GitHub Pages → Run workflow**, select `main`, and set **Publish this main-branch build** (`deploy`) to `true`. Leave it `false` for a build-only manual run.
 4. Inspect both jobs and perform the live checks below. Record the deployment/run URL, deployed commit and destination. No custom domain, additional secret or separate deployment branch is required for a standard project Pages URL.
@@ -49,8 +49,8 @@ python3 -m unittest discover -s tools/tests -p 'test_*.py'
 npm ci --prefix website
 npm run check --prefix website
 npm test --prefix website
-SITE_URL=https://streamentry.github.io BASE_PATH=/OpenHypothesis/ npm run build --prefix website
-SITE_URL=https://streamentry.github.io BASE_PATH=/OpenHypothesis/ npm run verify --prefix website
+SITE_URL=https://runlumi.github.io BASE_PATH=/OpenHypothesis/ npm run build --prefix website
+SITE_URL=https://runlumi.github.io BASE_PATH=/OpenHypothesis/ npm run verify --prefix website
 ```
 
 `SITE_URL` is the HTTPS origin; `BASE_PATH` is separate and case-sensitive. Use the same values for both commands. The build reads process environment variables, not a `.env` file. Source links resolve to GitHub `main`, so deployment follows the merge of those records.
