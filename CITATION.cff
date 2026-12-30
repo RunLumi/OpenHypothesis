@@ -5,7 +5,7 @@ type: software
 license: MIT
 authors:
   - name: OpenHypothesis contributors
-repository-code: https://github.com/streamentry/OpenHypothesis
+repository-code: https://github.com/RunLumi/OpenHypothesis
 abstract: "Open, AI-assisted mechanistic hypothesis development and computational research in biology and aging."
 version: "0.3.0"
 date-released: "2026-12-13"
