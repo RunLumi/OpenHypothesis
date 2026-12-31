@@ -5,7 +5,7 @@
 [Pages run 49058255884](https://github.com/streamentry/OpenHypothesis/actions/runs/49058255884) deployed `2a806da3deca147c477cf410e097473592150f74` after its build and deployment jobs succeeded; [main Research checks](https://github.com/streamentry/OpenHypothesis/actions/runs/49058255859) also passed. Direct HTTPS verification at 02:50:37–02:51:12 UTC fetched **15 HTML pages and 27 resources**, checked the canonical source/output contracts, matched all four figures byte-for-byte and confirmed all five analysis reports remain draft/noindex and excluded from the sitemap. The [complete live record](verification/2026-12-13-live-pages.json) includes exact run/job/step evidence, source tree and response hashes. The earlier deployment history below remains unchanged.
 
 
-The project is published at **[https://runlumi.github.io/OpenHypothesis/](https://runlumi.github.io/OpenHypothesis/)**. The site moved here from `streamentry.github.io` when the repository moved to the RunLumi organization on 27 December 2026; the old address returns 404. The dated checks on this page used the old address. The [GitHub Pages workflow](../.github/workflows/pages.yml) automatically builds, verifies and publishes pushes to `main`. Manual runs remain available; their `deploy` input defaults to `false` for a build without publication. No repository-variable deployment gate is used.
+The project is published at **[https://runlumi.app/openhypothesis/](https://runlumi.app/openhypothesis/)**. A Cloudflare Worker serves it; see [Hosting](HOSTING.md). The GitHub Pages site is a mirror that links to it. The earlier `streamentry.github.io` address returns 404. The dated checks on this page used the old address. The [GitHub Pages workflow](../.github/workflows/pages.yml) automatically builds, verifies and publishes pushes to `main`. Manual runs remain available; their `deploy` input defaults to `false` for a build without publication. No repository-variable deployment gate is used.
 
 ## Verified deployment snapshot
 
@@ -49,8 +49,8 @@ python3 -m unittest discover -s tools/tests -p 'test_*.py'
 npm ci --prefix website
 npm run check --prefix website
 npm test --prefix website
-SITE_URL=https://runlumi.github.io BASE_PATH=/OpenHypothesis/ npm run build --prefix website
-SITE_URL=https://runlumi.github.io BASE_PATH=/OpenHypothesis/ npm run verify --prefix website
+SITE_URL=https://runlumi.app BASE_PATH=/openhypothesis/ npm run build --prefix website
+SITE_URL=https://runlumi.app BASE_PATH=/openhypothesis/ npm run verify --prefix website
 ```
 
 `SITE_URL` is the HTTPS origin; `BASE_PATH` is separate and case-sensitive. Use the same values for both commands. The build reads process environment variables, not a `.env` file. Source links resolve to GitHub `main`, so deployment follows the merge of those records.

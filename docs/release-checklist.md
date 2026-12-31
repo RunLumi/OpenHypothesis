@@ -47,8 +47,8 @@ Direct HTTPS checks at **13:29:37–13:30:17 UTC** (20:29:37–20:30:17 Asia/Ho_
 A minimal hosting path is a GitHub Pages project site. It reuses the repository's existing static build and requires no new application service. With the current owner and repository name, configure the build and verification consistently:
 
 ```sh
-SITE_URL=https://runlumi.github.io BASE_PATH=/OpenHypothesis/ npm run build --prefix website
-SITE_URL=https://runlumi.github.io BASE_PATH=/OpenHypothesis/ npm run verify --prefix website
+SITE_URL=https://runlumi.app BASE_PATH=/openhypothesis/ npm run build --prefix website
+SITE_URL=https://runlumi.app BASE_PATH=/openhypothesis/ npm run verify --prefix website
 ```
 
 Pages now uses **GitHub Actions** as its publishing source, with automatic publication after successful main-push builds and optional manual runs. The implemented workflow runs research, numerical and website checks on the intended main revision, uploads only `website/dist`, verifies the configured destination and deploys that artifact. Only the dependent deployment job receives `pages: write` and `id-token: write`. Actions are pinned, credentials are not persisted, and pull requests cannot trigger publishing. The official [GitHub custom Pages workflow documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages) and [Astro Pages guide](https://docs.astro.build/en/guides/deploy/github/) describe the supported integration.
