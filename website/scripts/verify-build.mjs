@@ -243,6 +243,15 @@ export function verifyBuild(directory = 'dist', config = readSiteConfig()) {
   const robots = readFileSync(path.join(root, 'robots.txt'), 'utf8');
   if (config.preview) assert.match(robots, /Disallow: \/\n/);
   else assert.ok(robots.includes(`Sitemap: ${absoluteUrl('sitemap.xml', config)}`));
+  const llms = readFileSync(path.join(root, 'llms.txt'), 'utf8');
+  const listed = [...llms.matchAll(/\]\((https?:\/\/[^)\s]+)\)/g)].map(match => new URL(match[1])).filter(url => url.origin === config.site);
+  assert.ok(listed.length > 0, 'llms.txt links the site');
+  for (const url of listed) {
+    const target = localFile(url);
+    assert.ok(existsSync(target), `llms.txt links a missing file: ${url}`);
+    const page = pageByFile.get(target);
+    if (page && !config.preview) assert.ok(!page.robots.includes('noindex'), `llms.txt must not link a noindex page: ${url}`);
+  }
   console.log(`Verified ${pages.length} pages, source links, metadata, draft status, JSON, RSS, sitemap and ${config.preview ? 'preview noindex' : 'public base path'} (${config.base}).`);
   return pages.length;
 }
